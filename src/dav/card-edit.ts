@@ -89,7 +89,7 @@ function fold(line: string, eol = "\r\n"): string {
 /** A new 3.0 card for a contact created in Mailflare; a contact without a name is named after its address (FN is required). */
 export function buildCard(input: { uid: string; name: string | null; email: string }): string {
 	const name = input.name?.trim() || input.email;
-	return ["BEGIN:VCARD", "VERSION:3.0", "PRODID:-//Mailflare//Contacts//EN", `UID:${escapeText(input.uid)}`, `FN:${escapeText(name)}`, `N:${structuredName(name)}`, `EMAIL;TYPE=INTERNET:${input.email}`, "END:VCARD", ""].map((line) => fold(line)).join("\r\n");
+	return ["BEGIN:VCARD", "VERSION:3.0", "PRODID:-//Hober Box//Contacts//EN", `UID:${escapeText(input.uid)}`, `FN:${escapeText(name)}`, `N:${structuredName(name)}`, `EMAIL;TYPE=INTERNET:${input.email}`, "END:VCARD", ""].map((line) => fold(line)).join("\r\n");
 }
 
 /** Index of the closing `END:VCARD`, or -1. */

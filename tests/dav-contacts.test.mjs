@@ -249,7 +249,7 @@ test("a contact created in Mailflare becomes a 3.0 card the phone can read, link
 	assert.equal(cardRows(sql).length, 1);
 	assert.equal(row.version, "3.0");
 	assert.ok(row.uid.startsWith("mf-") && row.name === `${row.uid}.vcf`);
-	assert.ok(row.body.includes("PRODID:-//Mailflare//Contacts//EN") && row.body.includes("FN:Ann Marie Lee") && row.body.includes("N:Lee;Ann Marie;;;") && row.body.includes("EMAIL;TYPE=INTERNET:ann@example.test"));
+	assert.ok(row.body.includes("PRODID:-//Hober Box//Contacts//EN") && row.body.includes("FN:Ann Marie Lee") && row.body.includes("N:Lee;Ann Marie;;;") && row.body.includes("EMAIL;TYPE=INTERNET:ann@example.test"));
 	assert.equal(sql.prepare("SELECT dav_card_id FROM contacts WHERE id = ?").get(contactRow.id).dav_card_id, row.id);
 	assert.deepEqual(logOf(sql), [{ key: row.id, type: "created" }]);
 	const fetched = await get(env, key, row.name, BOOK);
@@ -498,7 +498,7 @@ test("the first CardDAV request copies manual contacts into cards; collected add
 	assert.equal(contact(sql, "heard@example.test").dav_card_id, null);
 	assert.equal(contact(sql, "u2only@example.test", "u2").dav_card_id, null);
 	assert.ok(seededAt(sql));
-	assert.ok(cardRows(sql).every((row) => row.version === "3.0" && row.body.includes("PRODID:-//Mailflare//Contacts//EN")));
+	assert.ok(cardRows(sql).every((row) => row.version === "3.0" && row.body.includes("PRODID:-//Hober Box//Contacts//EN")));
 	assert.equal(logOf(sql).filter((row) => row.type === "created").length, 3, "every seeded card is in the change log");
 });
 
